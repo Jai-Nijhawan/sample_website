@@ -12,12 +12,12 @@ import { whatsappLink } from "@/lib/site";
 // the credit shown beneath each, and the portrait is credited the same way.
 const photos = {
   ashram: {
-    src: "/media/kainchi/ashram-morning.jpg",
-    alt: "Kainchi Dham in early morning sun, the temple and ashram beside the Shipra beneath pine-covered hills",
-    author: "25 Cents FC",
-    license: "CC BY-SA 3.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
-    source: "https://commons.wikimedia.org/wiki/File:Early_morning_Glimpse_of_Kainchi_Dham_Nainital_2023.jpg",
+    src: "/media/kainchi/ashram.jpg",
+    alt: "The temples and ashram of Kainchi Dham beneath a pine-covered hillside, above the Shipra",
+    author: "Lalit.bhandari86",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: "https://commons.wikimedia.org/wiki/File:Kaichi_dham.jpg",
   },
   portrait: {
     src: "/media/kainchi/maharaj-ji.jpg",
@@ -123,11 +123,12 @@ export default function KainchiDham() {
             src={photos.ashram.src}
             alt={photos.ashram.alt}
             className="aspect-[4/3] w-full md:aspect-[21/9]"
-            imgClassName="object-[50%_85%]"
+            imgClassName="object-[50%_58%]"
             sizes="(max-width: 1320px) 100vw, 1320px"
+            quality={90}
             parallax
           />
-          <Caption text="Kainchi Dham at first light, beside the Shipra" photo={photos.ashram} />
+          <Caption text="Kainchi Dham, in the pine valley of the Shipra" photo={photos.ashram} />
         </div>
 
         {/* The road */}
@@ -166,6 +167,7 @@ export default function KainchiDham() {
                 alt={photos.portrait.alt}
                 className="aspect-[453/640] w-full"
                 sizes="(max-width: 768px) 100vw, 440px"
+                quality={90}
               />
               <Caption text="Neem Karoli Baba — Maharaj-ji" photo={photos.portrait} />
             </div>
@@ -200,6 +202,7 @@ export default function KainchiDham() {
                 alt={photos.temple.alt}
                 className="aspect-[4/3] w-full"
                 sizes="(max-width: 768px) 100vw, 35vw"
+                quality={90}
               />
               <Caption text="The Hanuman temple" photo={photos.temple} />
             </div>

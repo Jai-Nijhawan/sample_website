@@ -13,6 +13,7 @@ export default function RevealImage({
   imgClassName = "",
   sizes = "100vw",
   priority = false,
+  quality,
   parallax = false,
   rounded = false,
 }: {
@@ -22,6 +23,7 @@ export default function RevealImage({
   imgClassName?: string;
   sizes?: string;
   priority?: boolean;
+  quality?: number;
   parallax?: boolean;
   rounded?: boolean;
 }) {
@@ -91,6 +93,7 @@ export default function RevealImage({
           fill
           sizes={sizes}
           priority={priority}
+          quality={quality}
           className={`object-cover ${imgClassName}`}
         />
       </div>
