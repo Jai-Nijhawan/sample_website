@@ -8,8 +8,8 @@ import { whatsappLink } from "@/lib/site";
 // Kainchi Dham chapter: the pilgrimage to Neem Karoli Baba's ashram, 19 km
 // from the resort. Animated road map, the story of the ashram, and a darshan
 // day planned around a stay at The Barns.
-// Ashram and murti photographs are from Wikimedia Commons under Creative
-// Commons licences, which require the credit shown beneath each one.
+// Photographs are from Wikimedia Commons; the Creative Commons ones require
+// the credit shown beneath each, and the portrait is credited the same way.
 const photos = {
   ashram: {
     src: "/media/kainchi/ashram-morning.jpg",
@@ -19,13 +19,13 @@ const photos = {
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     source: "https://commons.wikimedia.org/wiki/File:Early_morning_Glimpse_of_Kainchi_Dham_Nainital_2023.jpg",
   },
-  murti: {
-    src: "/media/kainchi/maharaj-ji-murti.jpg",
-    alt: "The marble murti of Neem Karoli Baba, wrapped in his checked blanket, at Kainchi Dham",
-    author: "Kartik Paliwal",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-    source: "https://commons.wikimedia.org/wiki/File:Statue_and_Samadhi_of_Neem_Karoli_Baba_at_Kainchi_Dham.jpg",
+  portrait: {
+    src: "/media/kainchi/maharaj-ji.jpg",
+    alt: "Neem Karoli Baba wrapped in his checked blanket, smiling, beside a railing in the hills",
+    author: "Prabhard",
+    license: "Public domain",
+    licenseUrl: "https://commons.wikimedia.org/wiki/File:Neemkaroli_14.jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Neemkaroli_14.jpg",
   },
   temple: {
     src: "/media/kainchi/temple.jpg",
@@ -160,13 +160,15 @@ export default function KainchiDham() {
         {/* Maharaj-ji */}
         <div className="mt-20 grid gap-12 md:mt-28 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-5">
-            <RevealImage
-              src={photos.murti.src}
-              alt={photos.murti.alt}
-              className="aspect-square w-full"
-              sizes="(max-width: 768px) 100vw, 40vw"
-            />
-            <Caption text="Maharaj-ji's murti at Kainchi Dham" photo={photos.murti} />
+            <div className="max-w-[440px]">
+              <RevealImage
+                src={photos.portrait.src}
+                alt={photos.portrait.alt}
+                className="aspect-[453/640] w-full"
+                sizes="(max-width: 768px) 100vw, 440px"
+              />
+              <Caption text="Neem Karoli Baba — Maharaj-ji" photo={photos.portrait} />
+            </div>
           </div>
 
           <div className="md:col-span-6 md:col-start-7 md:pt-10">
