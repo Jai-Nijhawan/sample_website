@@ -233,3 +233,11 @@ html.lenis body {
     cursor: none;
   }
 }
+
+/* Kainchi Dham route map: stops and labels light up as the road reaches them */
+.route-stop {
+  transition: opacity 0.8s var(--ease-out);
+}
+.route-stop:not(.is-on) {
+  opacity: 0;
+}

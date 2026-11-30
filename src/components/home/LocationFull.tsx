@@ -37,7 +37,7 @@ export default function LocationFull() {
             />
           </div>
           <div className="md:col-span-6 md:pl-8">
-            <p className="eyebrow">07 — Getting Here</p>
+            <p className="eyebrow">08 — Getting Here</p>
             <TextReveal as="h2" className="font-display display-lg mt-5 text-ink">
               Above Bhimtal Lake,
               <br />

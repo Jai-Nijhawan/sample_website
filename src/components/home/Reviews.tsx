@@ -47,7 +47,7 @@ export default function Reviews() {
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-10">
           <div>
-            <p className="eyebrow">05 — In Their Words</p>
+            <p className="eyebrow">06 — In Their Words</p>
             <h2 className="font-display display-lg mt-5 text-ink">
               Guests keep <span className="font-display-italic">returning</span>
             </h2>

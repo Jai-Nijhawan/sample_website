@@ -76,7 +76,7 @@ export default function HomeGallery() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-10">
           <div>
-            <p className="eyebrow">06 — The Gallery</p>
+            <p className="eyebrow">07 — The Gallery</p>
             <h2 className="font-display display-lg mt-5 text-ink">
               Twenty-one <span className="font-display-italic">views</span>
             </h2>

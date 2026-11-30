@@ -11,7 +11,7 @@ export default function DiningTeaser() {
         {/* Sticky copy */}
         <div className="flex items-center px-5 py-[clamp(5rem,12vh,9rem)] sm:px-8 md:sticky md:top-0 md:h-screen">
           <div className="max-w-[44ch]">
-            <p className="eyebrow text-bronze-soft">04 — The Table</p>
+            <p className="eyebrow text-bronze-soft">05 — The Table</p>
             <TextReveal as="h2" className="font-display display-lg mt-6">
               A homely Kumaoni
               <br />

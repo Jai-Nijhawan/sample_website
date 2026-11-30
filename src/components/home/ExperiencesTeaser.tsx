@@ -13,7 +13,7 @@ export default function ExperiencesTeaser() {
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow">03 — The Days</p>
+            <p className="eyebrow">04 — The Days</p>
             <TextReveal as="h2" className="font-display display-lg mt-5 text-ink">
               Slow mornings, golden
               <br />

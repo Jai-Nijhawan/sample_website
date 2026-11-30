@@ -51,6 +51,9 @@ export const metadata: Metadata = {
     "Bhimtal hotels with mountain view",
     "luxury stay Nainital",
     "Kumaon resort",
+    "resort near Kainchi Dham",
+    "hotels near Kainchi Dham",
+    "stay near Neem Karoli Baba ashram",
   ],
   alternates: { canonical: "/" },
   openGraph: {

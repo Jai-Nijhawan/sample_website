@@ -67,6 +67,7 @@ export const distances: Distance[] = [
   { place: "Sattal Lake", detail: "Forest & birdwatching", time: "3.5 km" },
   { place: "Naukuchiatal", detail: "The nine-cornered lake", time: "5 km" },
   { place: "Nainital", detail: "Naini Lake & the Mall", time: "22 km" },
+  { place: "Kainchi Dham", detail: "Neem Karoli Baba's ashram", time: "19 km" },
   { place: "Pantnagar Airport", detail: "Nearest airport", time: "58 km" },
   { place: "Kathgodam Station", detail: "Nearest railhead", time: "26 km" },
 ];
