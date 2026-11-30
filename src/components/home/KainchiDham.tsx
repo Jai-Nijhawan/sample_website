@@ -8,6 +8,59 @@ import { whatsappLink } from "@/lib/site";
 // Kainchi Dham chapter: the pilgrimage to Neem Karoli Baba's ashram, 19 km
 // from the resort. Animated road map, the story of the ashram, and a darshan
 // day planned around a stay at The Barns.
+// Ashram and murti photographs are from Wikimedia Commons under Creative
+// Commons licences, which require the credit shown beneath each one.
+const photos = {
+  ashram: {
+    src: "/media/kainchi/ashram-morning.jpg",
+    alt: "Kainchi Dham in early morning sun, the temple and ashram beside the Shipra beneath pine-covered hills",
+    author: "25 Cents FC",
+    license: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    source: "https://commons.wikimedia.org/wiki/File:Early_morning_Glimpse_of_Kainchi_Dham_Nainital_2023.jpg",
+  },
+  murti: {
+    src: "/media/kainchi/maharaj-ji-murti.jpg",
+    alt: "The marble murti of Neem Karoli Baba, wrapped in his checked blanket, at Kainchi Dham",
+    author: "Kartik Paliwal",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: "https://commons.wikimedia.org/wiki/File:Statue_and_Samadhi_of_Neem_Karoli_Baba_at_Kainchi_Dham.jpg",
+  },
+  temple: {
+    src: "/media/kainchi/temple.jpg",
+    alt: "The red and saffron shikhara of the Hanuman temple at Kainchi Dham",
+    author: "Nickk Bisht",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: "https://commons.wikimedia.org/wiki/File:Kainchi_Dhaam_Neem_Karoli_Temple.jpg",
+  },
+};
+
+function Caption({
+  text,
+  photo,
+}: {
+  text: string;
+  photo: (typeof photos)[keyof typeof photos];
+}) {
+  return (
+    <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+      <p className="text-[0.72rem] uppercase tracking-[0.16em] text-cream/55">{text}</p>
+      <p className="text-[0.66rem] text-cream/35">
+        Photo:{" "}
+        <a href={photo.source} target="_blank" rel="noopener noreferrer" className="link-underline">
+          {photo.author}
+        </a>
+        , cropped,{" "}
+        <a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer" className="link-underline">
+          {photo.license}
+        </a>
+      </p>
+    </div>
+  );
+}
+
 const stats = [
   { value: "19 km", label: "From our door" },
   { value: "~45 min", label: "By road, via Bhowali" },
@@ -64,6 +117,19 @@ export default function KainchiDham() {
           </Reveal>
         </div>
 
+        {/* The ashram */}
+        <div className="mt-14 md:mt-20">
+          <RevealImage
+            src={photos.ashram.src}
+            alt={photos.ashram.alt}
+            className="aspect-[4/3] w-full md:aspect-[21/9]"
+            imgClassName="object-[50%_85%]"
+            sizes="(max-width: 1320px) 100vw, 1320px"
+            parallax
+          />
+          <Caption text="Kainchi Dham at first light, beside the Shipra" photo={photos.ashram} />
+        </div>
+
         {/* The road */}
         <div className="mt-14 border-y border-[var(--line-cream)] py-8 md:mt-20 md:py-10">
           <div className="mb-4 flex items-center justify-between text-[0.7rem] uppercase tracking-[0.2em] text-cream/50">
@@ -95,15 +161,12 @@ export default function KainchiDham() {
         <div className="mt-20 grid gap-12 md:mt-28 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-5">
             <RevealImage
-              src="/media/gallery/5.jpg"
-              alt="The Barns Resort lit up at dusk above its stone terraces"
-              className="aspect-[4/5] w-full"
+              src={photos.murti.src}
+              alt={photos.murti.alt}
+              className="aspect-square w-full"
               sizes="(max-width: 768px) 100vw, 40vw"
-              parallax
             />
-            <p className="mt-3 text-[0.72rem] uppercase tracking-[0.16em] text-cream/50">
-              Return to The Barns at dusk
-            </p>
+            <Caption text="Maharaj-ji's murti at Kainchi Dham" photo={photos.murti} />
           </div>
 
           <div className="md:col-span-6 md:col-start-7 md:pt-10">
@@ -129,6 +192,15 @@ export default function KainchiDham() {
                 pilgrimages in the Kumaon.
               </p>
             </Reveal>
+            <div className="mt-12 md:ml-[18%]">
+              <RevealImage
+                src={photos.temple.src}
+                alt={photos.temple.alt}
+                className="aspect-[4/3] w-full"
+                sizes="(max-width: 768px) 100vw, 35vw"
+              />
+              <Caption text="The Hanuman temple" photo={photos.temple} />
+            </div>
           </div>
         </div>
 
