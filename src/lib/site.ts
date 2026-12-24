@@ -74,8 +74,8 @@ export const footerNav = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
-export function whatsappLink() {
+export function whatsappLink(message: string = site.whatsappMessage) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-    site.whatsappMessage,
+    message,
   )}`;
 }

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { newYear } from "@/lib/newYear";
 import { site, whatsappLink } from "@/lib/site";
 
 // Floating Call + WhatsApp pills — both reach the WhatsApp number.
@@ -40,6 +42,7 @@ const pill =
 
 export default function WhatsAppFloat() {
   const [visible, setVisible] = useState(false);
+  const onNewYearPage = usePathname() === newYear.path;
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.7);
@@ -64,7 +67,7 @@ export default function WhatsAppFloat() {
         <span>Call</span>
       </a>
       <a
-        href={whatsappLink()}
+        href={onNewYearPage ? whatsappLink(newYear.message) : whatsappLink()}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"

@@ -1,12 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
+import { newYear } from "@/lib/newYear";
 
 // First-visit preloader: a counter rises while the wordmark masks in, then the
-// whole curtain lifts to reveal the hero. Runs once per browser session.
+// whole curtain lifts to reveal the hero. Runs once per browser session, and
+// never on the campaign page, where ad visitors should land straight on the offer.
 export default function Preloader() {
   const [show, setShow] = useState(true);
+  const onCampaign = usePathname() === newYear.path;
   const rootRef = useRef<HTMLDivElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
   const markRef = useRef<HTMLDivElement>(null);
@@ -14,7 +18,8 @@ export default function Preloader() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const seen = sessionStorage.getItem("barns-preloaded");
-    if (seen || prefersReducedMotion()) {
+    const campaign = window.location.pathname === newYear.path;
+    if (seen || campaign || prefersReducedMotion()) {
       setShow(false);
       return;
     }
@@ -58,7 +63,7 @@ export default function Preloader() {
     };
   }, []);
 
-  if (!show) return null;
+  if (!show || onCampaign) return null;
 
   return (
     <div

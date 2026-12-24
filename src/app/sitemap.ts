@@ -2,10 +2,11 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { suites } from "@/lib/suites";
 import { posts } from "@/lib/journal";
+import { newYear } from "@/lib/newYear";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
-  const staticRoutes = ["", "/suites", "/experiences", "/contact", "/blog"].map(
+  const staticRoutes = ["", "/suites", "/experiences", "/contact", "/blog", newYear.path].map(
     (path) => ({
       url: `${base}${path}`,
       changeFrequency: "monthly" as const,
